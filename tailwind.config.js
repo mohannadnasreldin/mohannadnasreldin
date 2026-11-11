@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./src/**/*.{js,jsx,ts,tsx,html}", "./public/index.html"],
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx,html}"],
   darkMode: "class",
   theme: {
     extend: {
@@ -28,8 +28,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ["Syne", "system-ui", "sans-serif"],
-        sans: ["Outfit", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
         glass:

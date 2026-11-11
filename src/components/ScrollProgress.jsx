@@ -27,7 +27,7 @@ const ScrollProgress = () => {
     >
       <div
         ref={barRef}
-        className="h-full origin-left bg-gradient-to-r from-accent via-accent-soft to-cyan-300 shadow-glow"
+        className="h-full origin-left bg-gradient-to-r from-accent via-accent-soft to-accent shadow-[0_0_12px_var(--color-accent-glow)] rtl:origin-right"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

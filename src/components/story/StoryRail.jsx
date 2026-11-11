@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CHAPTERS = [
   { id: "home", label: "Intro" },
-  { id: "services", label: "Services" },
+  { id: "services", label: "Engineering" },
   { id: "experience", label: "Journey" },
   { id: "projects", label: "Work" },
   { id: "skills", label: "Skills" },

@@ -7,7 +7,7 @@ export const ThemeProvider = ({ children }) => {
     const saved = localStorage.getItem("theme");
     if (saved === "light") return false;
     if (saved === "dark") return true;
-    return true;
+    return false;
   });
 
   useEffect(() => {
