@@ -13,6 +13,9 @@
     "test": "vitest",
     "test:ci": "vitest run --coverage",
     "lint": "eslint src",
+    "serve:dist": "node scripts/preview.mjs dist 4173",
+    "shots": "node scripts/screenshots.mjs",
+    "og": "python scripts/generate-og-image.py",
     "ci": "npm run lint && npm run test:ci && npm run build"
   },
   "browserslist": {
