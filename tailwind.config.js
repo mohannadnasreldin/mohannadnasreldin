@@ -12,24 +12,25 @@ module.exports = {
           tint: "var(--glass-tint)",
         },
         ink: {
-          DEFAULT: "var(--color-ink)",
-          muted: "var(--color-ink-muted)",
-          faint: "var(--color-ink-faint)",
+          DEFAULT: "rgb(var(--color-ink-rgb) / <alpha-value>)",
+          muted: "rgb(var(--color-ink-muted-rgb) / <alpha-value>)",
+          faint: "rgb(var(--color-ink-faint-rgb) / <alpha-value>)",
         },
         surface: {
-          DEFAULT: "var(--color-surface)",
-          raised: "var(--color-surface-raised)",
-          deep: "var(--color-surface-deep)",
+          DEFAULT: "rgb(var(--color-surface-rgb) / <alpha-value>)",
+          raised: "rgb(var(--color-surface-raised-rgb) / <alpha-value>)",
+          deep: "rgb(var(--color-surface-deep-rgb) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "var(--color-accent)",
-          soft: "var(--color-accent-soft)",
+          DEFAULT: "rgb(var(--color-accent-rgb) / <alpha-value>)",
+          soft: "rgb(var(--color-accent-soft-rgb) / <alpha-value>)",
           glow: "var(--color-accent-glow)",
         },
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
         glass:

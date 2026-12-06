@@ -3,15 +3,25 @@
 @tailwind utilities;
 
 :root {
+  /* Hex values for CSS compositions (color-mix, gradients) */
   --color-surface-deep: #060a12;
   --color-surface: #0a1220;
   --color-surface-raised: #152238;
   --color-ink: #f4f7fb;
   --color-ink-muted: #9aadc2;
-  --color-ink-faint: #6b7f96;
+  --color-ink-faint: #7d90a6;
   --color-accent: #4fc3f0;
   --color-accent-soft: #7dd8f7;
   --color-accent-glow: rgba(79, 195, 240, 0.3);
+  /* Channel triplets so Tailwind can apply opacity modifiers (text-ink/60, bg-accent/10, …) */
+  --color-ink-rgb: 244 247 251;
+  --color-ink-muted-rgb: 154 173 194;
+  --color-ink-faint-rgb: 125 144 166;
+  --color-accent-rgb: 79 195 240;
+  --color-accent-soft-rgb: 125 216 247;
+  --color-surface-rgb: 10 18 32;
+  --color-surface-raised-rgb: 21 34 56;
+  --color-surface-deep-rgb: 6 10 18;
   --color-band-a: #0a1220;
   --color-band-b: #122033;
   --glass-bg: rgba(255, 255, 255, 0.06);
@@ -21,6 +31,7 @@
   --lg-blur: 18px;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -39,10 +50,18 @@ html.light {
   --color-surface-raised: #ffffff;
   --color-ink: #0c1929;
   --color-ink-muted: #3f5368;
-  --color-ink-faint: #6a7d91;
+  --color-ink-faint: #5a6d81;
   --color-accent: #067eb8;
   --color-accent-soft: #1a9fd4;
   --color-accent-glow: rgba(6, 126, 184, 0.16);
+  --color-ink-rgb: 12 25 41;
+  --color-ink-muted-rgb: 63 83 104;
+  --color-ink-faint-rgb: 90 109 129;
+  --color-accent-rgb: 6 126 184;
+  --color-accent-soft-rgb: 26 159 212;
+  --color-surface-rgb: 245 249 252;
+  --color-surface-raised-rgb: 255 255 255;
+  --color-surface-deep-rgb: 228 238 246;
   --color-band-a: #ffffff;
   --color-band-b: #e8f3fa;
   --glass-bg: rgba(255, 255, 255, 0.72);
@@ -220,6 +239,16 @@ html.light {
     box-shadow: 0 0 40px var(--color-accent-glow), 0 12px 28px rgba(0, 0, 0, 0.4);
   }
 
+  html.light .glass-panel {
+    box-shadow: 0 6px 22px rgba(12, 25, 41, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  html.light .glass-panel-strong {
+    box-shadow: 0 16px 44px rgba(12, 25, 41, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
   .glass-btn-ghost {
     @apply glass-btn text-ink;
     background: var(--glass-bg);
@@ -255,6 +284,92 @@ html.light {
 
   .fluid-section {
     isolation: isolate;
+  }
+
+  /* Mono micro-label: kickers, chips, meta, keyboard hints. */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  html[lang="ar"] .label-mono {
+    font-family: var(--font-sans);
+    letter-spacing: 0.06em;
+  }
+
+  /* Cursor-tracked spotlight + light perspective tilt (Uiverse-style cards). */
+  .spotlight-card {
+    --spot-x: 50%;
+    --spot-y: 0%;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    position: relative;
+  }
+
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      380px circle at var(--spot-x) var(--spot-y),
+      color-mix(in srgb, var(--color-accent) 22%, transparent),
+      transparent 62%
+    );
+    transition: opacity 0.4s var(--ease-out-expo);
+  }
+
+  .spotlight-card:hover::after,
+  .spotlight-card:focus-within::after {
+    opacity: 1;
+  }
+
+  .spotlight-tilt {
+    transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transition: transform 0.5s var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  .spotlight-tilt:hover {
+    transition-duration: 0.12s;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+
+  .toast-item {
+    animation: toast-in 0.28s var(--ease-out-expo) both;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   }
 }
 
@@ -310,11 +425,37 @@ html.is-lite .story-rail {
   display: none !important;
 }
 
+html.is-lite .spotlight-tilt {
+  transform: none;
+  will-change: auto;
+}
+
+html.is-lite .spotlight-card::after {
+  display: none;
+}
+
 @layer utilities {
   .noise-overlay {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
     opacity: 0.04;
     pointer-events: none;
+  }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-ink-muted);
   }
 }
 
@@ -341,5 +482,13 @@ html.is-lite .story-rail {
   .story-rail,
   .story-scroll-hint {
     display: none !important;
+  }
+
+  .spotlight-tilt {
+    transform: none !important;
+  }
+
+  .spotlight-card::after {
+    display: none;
   }
 }
