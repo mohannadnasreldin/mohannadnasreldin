@@ -112,6 +112,7 @@ jobs:
         run: npm ci
 
       - name: Check Vercel secrets
+        id: vercel_secrets
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -125,18 +126,23 @@ jobs:
             fi
           done
           if [ "$missing" -ne 0 ]; then
-            echo "Add the three secrets, then re-run this workflow. Production is not deployed until they exist."
-            exit 1
+            echo "::notice::Skipping workflow deploy — add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID. Vercel Git integration can still deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Pull Vercel project settings
+        if: steps.vercel_secrets.outputs.skip != 'true'
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: npx --yes vercel@latest pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Build for Vercel
+        if: steps.vercel_secrets.outputs.skip != 'true'
         run: npx --yes vercel@latest build --prod --token="${{ secrets.VERCEL_TOKEN }}"
 
       - name: Deploy production
+        if: steps.vercel_secrets.outputs.skip != 'true'
         run: npx --yes vercel@latest deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"
