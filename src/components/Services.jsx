@@ -21,9 +21,7 @@ const Services = ({ id = "services" }) => {
     >
       <div className="mx-auto max-w-6xl">
         <EditorialReveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-faint">
-            {t("services.kicker")}
-          </p>
+          <p className="label-mono text-ink-faint">{t("services.kicker")}</p>
           <h2
             id="services-heading"
             className="mt-4 font-display text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-5xl"
@@ -36,12 +34,12 @@ const Services = ({ id = "services" }) => {
           {services.map((service, index) => (
             <li key={service.titleKey}>
               <EditorialReveal delay={index * 70}>
-                <article className="grid gap-3 py-8 md:grid-cols-[4rem_1fr] md:gap-8">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-faint">
+                <article className="group grid gap-3 py-8 md:grid-cols-[4rem_1fr] md:gap-8">
+                  <span className="label-mono text-ink-faint transition-colors group-hover:text-accent">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
+                    <h3 className="font-display text-xl font-semibold text-ink transition-colors group-hover:text-accent sm:text-2xl">
                       {t(service.titleKey)}
                     </h3>
                     <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">

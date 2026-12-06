@@ -1,25 +1,22 @@
 import React from "react";
 import EditorialReveal from "./EditorialReveal";
+import Marquee from "./ui/Marquee";
+import Snapshot from "./Snapshot";
 import { useLocale } from "../context/LocaleContext";
-import { PROOF } from "./Hero";
+import { PROOF } from "../data/profile";
 
 const Proof = () => {
   const { t } = useLocale();
   const lines = [t("proof.line1"), t("proof.line2"), t("proof.line3")];
 
   return (
-    <section
-      className="section-band-b relative z-10"
-      aria-labelledby="proof-heading"
-    >
+    <section className="section-band-b relative z-10" aria-labelledby="proof-heading">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
         <EditorialReveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-muted">
-            {t("proof.kicker")}
-          </p>
+          <p className="label-mono text-ink-muted">{t("proof.kicker")}</p>
           <h2
             id="proof-heading"
-            className="mt-4 max-w-3xl font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl"
+            className="mt-4 max-w-4xl font-display text-2xl font-extrabold leading-[1.15] tracking-[-0.03em] text-ink sm:text-4xl"
           >
             {lines[0]}
           </h2>
@@ -28,19 +25,19 @@ const Proof = () => {
               <p key={line.slice(0, 32)}>{line}</p>
             ))}
           </div>
-          <ul
-            className="mt-12 flex flex-wrap gap-x-6 gap-y-3"
-            aria-label={t("proof.companies")}
-          >
-            {PROOF.map((name) => (
-              <li
-                key={name}
-                className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-faint"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
+        </EditorialReveal>
+
+        <div className="mt-12 border-y border-ink/10 py-5">
+          <p className="label-mono text-ink-faint">{t("proof.marquee")}</p>
+          <Marquee
+            items={PROOF}
+            label={t("proof.companies")}
+            className="mt-3"
+          />
+        </div>
+
+        <EditorialReveal>
+          <Snapshot />
         </EditorialReveal>
       </div>
     </section>

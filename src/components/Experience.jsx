@@ -54,9 +54,7 @@ const Experience = ({ id = "experience" }) => {
     >
       <div className="mx-auto max-w-6xl">
         <EditorialReveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-faint">
-            {t("exp.kicker")}
-          </p>
+          <p className="label-mono text-ink-faint">{t("exp.kicker")}</p>
           <h2
             id="experience-heading"
             className="mt-4 font-display text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-5xl"
@@ -65,14 +63,28 @@ const Experience = ({ id = "experience" }) => {
           </h2>
         </EditorialReveal>
 
-        <ul className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
+        <ol className="mt-12" aria-label={t("exp.timeline")}>
           {experiences.map((exp, index) => (
-            <li key={`${exp.org}-${exp.roleKey}`}>
+            <li
+              key={`${exp.org}-${exp.roleKey}`}
+              className="group relative border-b border-ink/10 pb-9 ps-7 pt-9 last:border-b-0 sm:ps-9"
+            >
+              <span
+                className="absolute inset-y-0 start-[3px] w-px bg-ink/10"
+                aria-hidden="true"
+              />
+              <span
+                className="absolute top-[2.75rem] start-0 h-2 w-2 rounded-full bg-accent ring-4 ring-[var(--color-band-a)] transition-transform duration-300 ease-expo group-hover:scale-125"
+                aria-hidden="true"
+              />
+
               <EditorialReveal delay={Math.min(index, 4) * 60}>
-                <article className="grid gap-3 py-8 md:grid-cols-[minmax(0,12rem)_1fr] md:gap-10">
-                  <p className="text-sm text-ink-faint">{t(exp.durationKey)}</p>
+                <article className="grid gap-3 md:grid-cols-[minmax(0,11rem)_1fr] md:gap-10">
+                  <p className="label-mono text-ink-faint md:pt-1.5">
+                    {t(exp.durationKey)}
+                  </p>
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-ink">
+                    <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
                       {t(exp.roleKey)}
                     </h3>
                     <p className="mt-1 text-sm font-medium text-accent">{exp.org}</p>
@@ -80,8 +92,12 @@ const Experience = ({ id = "experience" }) => {
                       {exp.points.map((pointKey) => (
                         <li
                           key={pointKey}
-                          className="text-sm leading-relaxed text-ink-muted"
+                          className="relative ps-4 text-sm leading-relaxed text-ink-muted"
                         >
+                          <span
+                            className="absolute start-0 top-[0.55rem] h-1 w-1 rounded-full bg-accent/60"
+                            aria-hidden="true"
+                          />
                           {t(pointKey)}
                         </li>
                       ))}
@@ -91,7 +107,7 @@ const Experience = ({ id = "experience" }) => {
               </EditorialReveal>
             </li>
           ))}
-        </ul>
+        </ol>
 
         <EditorialReveal>
           <Skills compact id="skills" />

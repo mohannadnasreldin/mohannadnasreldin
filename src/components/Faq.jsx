@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PropTypes from "prop-types";
+import { PlusIcon } from "@heroicons/react/24/outline";
 import EditorialReveal from "./EditorialReveal";
 import { useLocale } from "../context/LocaleContext";
 
@@ -22,9 +23,7 @@ const Faq = ({ id = "about" }) => {
     >
       <div className="mx-auto max-w-6xl">
         <EditorialReveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-faint">
-            {t("faq.kicker")}
-          </p>
+          <p className="label-mono text-ink-faint">{t("faq.kicker")}</p>
           <h2
             id="faq-heading"
             className="mt-4 font-display text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-5xl"
@@ -40,15 +39,26 @@ const Faq = ({ id = "about" }) => {
               <li key={item.q}>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-between gap-4 py-5 text-start"
+                  className="group flex w-full items-center justify-between gap-4 py-5 text-start"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? -1 : index)}
                 >
-                  <span className="text-base font-semibold text-ink sm:text-lg">
+                  <span className="text-base font-semibold text-ink transition-colors group-hover:text-accent sm:text-lg">
                     {t(item.q)}
                   </span>
-                  <span className="text-sm text-ink-faint" aria-hidden="true">
-                    {isOpen ? "−" : "+"}
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ease-expo ${
+                      isOpen
+                        ? "border-accent/50 bg-accent/10 text-accent"
+                        : "border-ink/20 text-ink-faint group-hover:border-accent/40 group-hover:text-accent"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <PlusIcon
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ease-expo ${
+                        isOpen ? "rotate-45" : ""
+                      }`}
+                    />
                   </span>
                 </button>
                 <div

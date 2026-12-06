@@ -58,28 +58,33 @@ export const skillGroups = [
   },
 ];
 
+const SkillChip = ({ name, Icon }) => (
+  <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface/30 px-3 py-1.5 text-sm text-ink transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent">
+    <Icon className="h-3.5 w-3.5 text-ink-faint transition-colors" aria-hidden="true" />
+    {name}
+  </span>
+);
+
+SkillChip.propTypes = {
+  name: PropTypes.string.isRequired,
+  Icon: PropTypes.elementType.isRequired,
+};
+
 const Skills = ({ id = "skills", compact = false }) => {
   const { t } = useLocale();
 
   if (compact) {
     return (
       <div id={id} className="mt-16">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink-faint">
-          {t("skills.title")}
-        </p>
-        <div className="mt-6 space-y-6">
+        <p className="label-mono text-ink-faint">{t("skills.title")}</p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {skillGroups.map((group) => (
             <div key={group.labelKey}>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-                {t(group.labelKey)}
-              </h3>
+              <h3 className="label-mono text-accent">{t(group.labelKey)}</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {group.items.map((skill) => (
-                  <li
-                    key={skill.name}
-                    className="rounded-full border border-ink/15 px-3 py-1 text-sm text-ink"
-                  >
-                    {skill.name}
+                  <li key={skill.name}>
+                    <SkillChip name={skill.name} Icon={skill.Icon} />
                   </li>
                 ))}
               </ul>
@@ -107,17 +112,11 @@ const Skills = ({ id = "skills", compact = false }) => {
           <div className="mt-10 space-y-8">
             {skillGroups.map((group) => (
               <div key={group.labelKey}>
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-                  {t(group.labelKey)}
-                </h3>
+                <h3 className="label-mono text-accent">{t(group.labelKey)}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {group.items.map((skill) => (
-                    <li
-                      key={skill.name}
-                      className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5 text-sm text-ink"
-                    >
-                      <skill.Icon className="h-4 w-4 text-accent" aria-hidden="true" />
-                      {skill.name}
+                    <li key={skill.name}>
+                      <SkillChip name={skill.name} Icon={skill.Icon} />
                     </li>
                   ))}
                 </ul>
