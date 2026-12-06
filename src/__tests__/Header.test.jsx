@@ -11,6 +11,7 @@ vi.mock("@heroicons/react/24/outline", () => ({
   XMarkIcon: () => <span>X</span>,
   SunIcon: () => <span>Sun</span>,
   MoonIcon: () => <span>Moon</span>,
+  MagnifyingGlassIcon: () => <span>Search</span>,
 }));
 
 const wrap = (ui) =>
