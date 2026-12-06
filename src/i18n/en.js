@@ -5,6 +5,7 @@ const en = {
   "nav.about": "About",
   "nav.main": "Main navigation",
   "nav.mobile": "Mobile navigation",
+  "a11y.skip": "Skip to content",
 
   "header.brand": "Mohannad Nasreldin / Engineer",
   "header.home": "Go to home",
@@ -35,6 +36,8 @@ const en = {
   "hero.downloadCv": "Download CV",
   "hero.openProfile": "Open {label} profile",
   "hero.alt": "Mohannad Nasreldin",
+  "hero.status": "Available for work",
+  "hero.scroll": "Scroll",
 
   "proof.kicker": "The short version",
   "proof.line1":
@@ -44,6 +47,27 @@ const en = {
   "proof.line3":
     "I trust code that survives review. Most of my time goes to debugging, reading other people’s changes, and understanding how a system fails before it fails in production.",
   "proof.companies": "Companies",
+  "proof.marquee": "Worked with",
+
+  "snapshot.status": "Open to full-time roles",
+  "snapshot.statusBody":
+    "Germany and the EU, on-site with relocation or remote. Interviews inside CET business hours.",
+  "snapshot.cta": "Start a conversation",
+  "snapshot.edu.label": "Education",
+  "snapshot.edu.value": "B.Sc. Computer & AI",
+  "snapshot.edu.sub": "Helwan University · 2024",
+  "snapshot.lang.label": "Languages",
+  "snapshot.lang.value": "Arabic · English",
+  "snapshot.lang.sub": "Native · Professional",
+  "snapshot.years.label": "Years shipping",
+  "snapshot.years.sub": "Since 2023",
+  "snapshot.companies.label": "Companies",
+  "snapshot.companies.sub": "EGYPTAIR, IFIN, +3",
+  "snapshot.projects.label": "Projects shipped",
+  "snapshot.projects.sub": "Sites, backends, ML",
+  "snapshot.stack.label": "Core stack",
+  "snapshot.stack.value": "React · Node · Django",
+  "snapshot.stack.sub": "TypeScript, PHP, PostgreSQL",
 
   "work.kicker": "Selected work / 01",
   "work.title": "Selected work",
@@ -54,6 +78,9 @@ const en = {
   "cat.product": "Product",
   "cat.fullstack": "Full-Stack",
   "cat.ml": "Machine Learning",
+  "work.count": "{count} projects",
+  "work.status.live": "Live in production",
+  "work.status.open": "Open source",
 
   "project.kan.summary":
     "Live marketing site for a working K9 business. Public, client-facing, and already in production.",
@@ -96,6 +123,7 @@ const en = {
 
   "exp.kicker": "The engineer / 03",
   "exp.title": "Experience",
+  "exp.timeline": "Career timeline",
   "exp.egyptair.role": "System Specialist",
   "exp.egyptair.duration": "Jul 2025 – Present",
   "exp.egyptair.p1": "Engineering and technical systems for Egypt’s flag carrier.",
@@ -150,9 +178,43 @@ const en = {
     "Cairo, open to Germany and the EU. Email is the fastest way to reach me about engineering work.",
   "contact.emailMe": "Email me",
   "contact.open": "Open {label}",
+  "contact.kicker": "Contact / 05",
+  "contact.roles": "Open to full-time roles",
+  "contact.locationLabel": "Location",
+  "contact.location": "Cairo, Egypt · UTC+2",
+  "contact.replyLabel": "Response time",
+  "contact.reply": "Usually replies within a day",
+  "contact.copy": "Copy email",
+  "contact.channels": "Channels",
+
+  "dock.aria": "Quick contact actions",
+  "dock.email": "Email",
+
+  "cmd.open": "Open quick actions",
+  "cmd.hint": "Quick actions",
+  "cmd.title": "Quick actions",
+  "cmd.placeholder": "Jump to a section or run an action",
+  "cmd.empty": "Nothing matches “{query}”",
+  "cmd.close": "Close quick actions",
+  "cmd.sections": "Sections",
+  "cmd.actions": "Actions",
+  "cmd.downloadCv": "Download CV",
+  "cmd.copyEmail": "Copy email address",
+  "cmd.emailMe": "Email Mohannad",
+  "cmd.toggleTheme": "Toggle theme",
+  "cmd.toggleLang": "Switch language",
+  "cmd.navigate": "navigate",
+  "cmd.select": "select",
+  "cmd.dismiss": "close",
+
+  "toast.copied": "Email address copied",
+  "toast.copyFailed": "Couldn’t copy — opening your mail app",
 
   "footer.tag": "Software Engineer, Cairo",
   "footer.contact": "Contact",
+  "footer.available": "Available for work",
+  "footer.local": "Cairo time",
+  "footer.built": "React · Vite · three.js",
 };
 
 export default en;
