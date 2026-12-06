@@ -23,6 +23,8 @@ export const useLocale = () => useContext(LocaleContext);
 
 const readStored = () => {
   if (typeof window === "undefined") return "en";
+  const param = new URLSearchParams(window.location.search).get("lang");
+  if (param === "ar" || param === "en") return param;
   const saved = localStorage.getItem("locale");
   return saved === "ar" || saved === "en" ? saved : "en";
 };
